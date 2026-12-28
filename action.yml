@@ -1,0 +1,21 @@
+name: "rate-sim"
+description: "Discrete-event rate-limiter simulator comparing Token Bucket, Leaky Bucket, and Sliding Window under bursty traffic."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to rate-sim"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run rate-sim
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        rate-sim $TOOL_ARGS
